@@ -1,0 +1,275 @@
+/* Google Font */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+}
+
+.container{
+    width:100%;
+    max-width:900px;
+    background:#fff;
+    border-radius:20px;
+    padding:35px;
+    box-shadow:0 20px 40px rgba(0,0,0,.2);
+    animation:fadeIn .6s ease;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.header{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.header h1{
+    font-size:38px;
+    color:#5b3cc4;
+}
+
+.header p{
+    color:#777;
+    margin-top:8px;
+}
+
+.input-section{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:25px;
+}
+
+.input-section input{
+    flex:1;
+    min-width:220px;
+    padding:15px;
+    border:2px solid #ddd;
+    border-radius:12px;
+    outline:none;
+    transition:.3s;
+    font-size:15px;
+}
+
+.input-section input:focus{
+    border-color:#5b3cc4;
+}
+
+.input-section select{
+    padding:15px;
+    border-radius:12px;
+    border:2px solid #ddd;
+    cursor:pointer;
+    outline:none;
+}
+
+#addTask{
+    background:#5b3cc4;
+    color:#fff;
+    border:none;
+    padding:15px 24px;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:15px;
+    transition:.3s;
+}
+
+#addTask:hover{
+    background:#4528a5;
+    transform:scale(1.05);
+}
+
+.filters{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin-bottom:30px;
+}
+
+.filter{
+    padding:10px 20px;
+    border:none;
+    background:#eee;
+    border-radius:30px;
+    cursor:pointer;
+    transition:.3s;
+    font-weight:500;
+}
+
+.filter.active{
+    background:#5b3cc4;
+    color:#fff;
+}
+
+.filter:hover{
+    transform:translateY(-2px);
+}
+
+.task-list{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+/* Task Card */
+
+.task{
+    background:#f8f8ff;
+    border-left:6px solid #5b3cc4;
+    border-radius:15px;
+    padding:18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    transition:.3s;
+    animation:slideUp .3s ease;
+}
+
+.task:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(0,0,0,.1);
+}
+
+@keyframes slideUp{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.task.completed{
+    border-left-color:#22c55e;
+    opacity:.75;
+}
+
+.task.completed h3{
+    text-decoration:line-through;
+}
+
+.task-info h3{
+    font-size:18px;
+    color:#333;
+    margin-bottom:5px;
+}
+
+.task-info span{
+    font-size:14px;
+    color:#777;
+}
+
+.task-actions{
+    display:flex;
+    gap:10px;
+}
+
+.complete-btn,
+.delete-btn{
+    width:42px;
+    height:42px;
+    border:none;
+    border-radius:50%;
+    cursor:pointer;
+    color:#fff;
+    font-size:16px;
+    transition:.3s;
+}
+
+.complete-btn{
+    background:#22c55e;
+}
+
+.complete-btn:hover{
+    background:#16a34a;
+    transform:scale(1.1);
+}
+
+.delete-btn{
+    background:#ef4444;
+}
+
+.delete-btn:hover{
+    background:#dc2626;
+    transform:scale(1.1);
+}
+
+/* Statistics */
+
+.stats{
+    margin-top:35px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.card{
+    background:#5b3cc4;
+    color:white;
+    border-radius:15px;
+    text-align:center;
+    padding:25px;
+}
+
+.card h2{
+    font-size:32px;
+    margin-bottom:8px;
+}
+
+.card span{
+    font-size:15px;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+    .container{
+        padding:20px;
+    }
+
+    .input-section{
+        flex-direction:column;
+    }
+
+    .filters{
+        flex-wrap:wrap;
+    }
+
+    .stats{
+        grid-template-columns:1fr;
+    }
+
+    .task{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:15px;
+    }
+
+    .task-actions{
+        width:100%;
+        justify-content:flex-end;
+    }
+
+}
